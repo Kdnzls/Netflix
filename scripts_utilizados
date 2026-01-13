@@ -1,0 +1,17 @@
+# Iniciar servidor
+    - python manage.py runserver
+
+# Iniciar Projeto
+    - django-admin startproject Netflix .
+
+# Criar App
+    - djando-admin startapp filme
+
+# Sempre que alterar algo em models
+    - python manage.py makemigrations
+    - python manage.py migrate
+
+# Criação do Super Usuario(Uma unica vez, admin)
+    - python manage.py createsuperuser
+    - login/email: admin/admin@admin.com
+    - senha: 1 - 8

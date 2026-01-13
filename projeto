@@ -1,0 +1,21 @@
+- homepage
+- login e criar conta (autenticacao)
+- usuario(
+        - username,
+        - email,
+        - senha,
+        - filmes ja assistidos
+)
+- filmes/series(
+        - thumb
+        - titulo
+        - descricao
+        - categoria
+        - qnt de views
+        - data de criacao
+        - episodios(
+                - videos
+                - titulo
+
+        )
+- barra de pesquisa
