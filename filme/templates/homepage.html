@@ -1,9 +1,139 @@
 {% extends 'base.html' %}
+{% load static %}
 
 {% block titulo %}
-HomePage - Netflix
+Início - Netflix
 {% endblock %}
 
 {% block content %}
-<h1>Homepage</h1>
+
+<!-- Container Principal -->
+<div class="bg-[#141414] min-h-screen text-white font-sans overflow-x-hidden selection:bg-red-600 selection:text-white pb-20">
+
+    <!-- 1. SECTION HERO (Banner Principal) -->
+    <!-- Removido o header fixo, agora o fluxo segue normal a partir do navbar do base.html -->
+    <section class="relative h-[65vh] md:h-[80vh] w-full bg-cover bg-center"
+             style="background-image: url('https://images.unsplash.com/photo-1626814026160-2237a95fc5a0?q=80&w=2070&auto=format&fit=crop');">
+
+        <!-- Overlay (Degradê preto para o texto ficar legível) -->
+        <div class="absolute inset-0 bg-gradient-to-r from-black/80 via-black/40 to-transparent"></div>
+        <div class="absolute inset-0 bg-gradient-to-t from-[#141414] via-transparent to-transparent"></div>
+
+        <!-- Conteúdo do Hero -->
+        <div class="absolute top-[25%] md:top-[30%] left-4 md:left-12 max-w-xl space-y-6 z-10">
+            <!-- Título do Filme -->
+            <h1 class="text-5xl md:text-7xl font-black drop-shadow-lg tracking-tight leading-tight">
+                STRANGER <br> THINGS
+            </h1>
+
+            <!-- Descrição/Sinopse -->
+            <p class="text-base md:text-lg font-medium text-gray-200 drop-shadow-md line-clamp-3 md:line-clamp-none max-w-lg">
+                Quando um garoto desaparece, a cidade toda participa nas buscas. Mas o que encontram são segredos, forças sobrenaturais e uma menina.
+            </p>
+
+            <!-- Botões -->
+            <div class="flex items-center gap-4 pt-4">
+                <button class="flex items-center gap-2 bg-white text-black px-6 md:px-8 py-2 md:py-3 rounded hover:bg-opacity-80 transition font-bold text-base md:text-lg border-0">
+                    <i data-lucide="play" class="w-6 h-6 fill-current"></i>
+                    Assistir
+                </button>
+                <button class="flex items-center gap-2 bg-gray-500/70 text-white px-6 md:px-8 py-2 md:py-3 rounded hover:bg-gray-500/50 transition font-bold text-base md:text-lg backdrop-blur-sm border-0">
+                    <i data-lucide="info" class="w-6 h-6"></i>
+                    Mais Informações
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. SECTION CONTENT (Listas/Carrossel) -->
+    <!-- Removida margem negativa (-mt) que causava bug visual. Adicionado espaçamento padrão (py-8) -->
+    <div class="relative z-20 px-4 md:px-12 py-8 space-y-16">
+
+        <!-- Linha 1 -->
+        <div class="space-y-4">
+            <h2 class="text-xl md:text-2xl font-bold text-gray-100 hover:text-white cursor-pointer transition mb-4">
+                Populares na Netflix
+            </h2>
+            <!-- Container Scroll Horizontal -->
+            <div class="flex overflow-x-auto gap-4 pb-4 scrollbar-hide">
+                {% for i in "1234567" %}
+                <div class="flex-none w-[160px] md:w-[220px] aspect-[2/3] relative rounded-md overflow-hidden cursor-pointer hover:scale-105 transition-transform duration-300 group bg-gray-800">
+                    <!-- Placeholder de imagem -->
+                    <img src="https://placehold.co/400x600/222/white?text=Filme+{{ forloop.counter }}"
+                         alt="Capa Filme"
+                         class="w-full h-full object-cover">
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+
+        <!-- Linha 2 -->
+        <div class="space-y-4">
+            <h2 class="text-xl md:text-2xl font-bold text-gray-100 hover:text-white cursor-pointer transition mb-4">
+                Minha Lista
+            </h2>
+            <div class="flex overflow-x-auto gap-4 pb-4 scrollbar-hide">
+                {% for i in "1234567" %}
+                <div class="flex-none w-[160px] md:w-[220px] aspect-[2/3] relative rounded-md overflow-hidden cursor-pointer hover:scale-105 transition-transform duration-300 group bg-gray-800">
+                    <img src="https://placehold.co/400x600/800000/white?text=Serie+{{ forloop.counter }}"
+                         class="w-full h-full object-cover">
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+
+    </div>
+
+    <!-- 3. FOOTER -->
+    <footer class="max-w-5xl mx-auto px-4 md:px-12 pt-10 pb-20 text-gray-400 text-sm border-t border-gray-800 mt-10">
+
+        <!-- Ícones Sociais -->
+        <div class="flex gap-6 mb-8 text-white">
+            <i data-lucide="facebook" class="w-6 h-6 cursor-pointer hover:text-gray-300"></i>
+            <i data-lucide="instagram" class="w-6 h-6 cursor-pointer hover:text-gray-300"></i>
+            <i data-lucide="twitter" class="w-6 h-6 cursor-pointer hover:text-gray-300"></i>
+            <i data-lucide="youtube" class="w-6 h-6 cursor-pointer hover:text-gray-300"></i>
+        </div>
+
+        <!-- Links Grid -->
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
+            <a href="#" class="hover:underline">Audiodescrição</a>
+            <a href="#" class="hover:underline">Central de Ajuda</a>
+            <a href="#" class="hover:underline">Cartão pré-pago</a>
+            <a href="#" class="hover:underline">Imprensa</a>
+            <a href="#" class="hover:underline">Relações com investidores</a>
+            <a href="#" class="hover:underline">Carreiras</a>
+            <a href="#" class="hover:underline">Termos de uso</a>
+            <a href="#" class="hover:underline">Privacidade</a>
+            <a href="#" class="hover:underline">Avisos legais</a>
+            <a href="#" class="hover:underline">Preferências de cookies</a>
+            <a href="#" class="hover:underline">Informações corporativas</a>
+            <a href="#" class="hover:underline">Entre em contato</a>
+        </div>
+
+        <button class="border border-gray-400 px-4 py-1 hover:text-white mb-6 bg-transparent text-gray-400">
+            Código do serviço
+        </button>
+
+        <p class="text-xs">© 1997-2024 Netflix Clone, Inc.</p>
+    </footer>
+
+</div>
+
+<!-- CSS Extra para esconder a barra de rolagem mas manter o scroll -->
+<style>
+    .scrollbar-hide::-webkit-scrollbar {
+        display: none;
+    }
+    .scrollbar-hide {
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+    }
+</style>
+
+<script>
+    // Inicializa ícones
+    lucide.createIcons();
+</script>
+
 {% endblock %}

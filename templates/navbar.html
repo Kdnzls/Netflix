@@ -1,10 +1,74 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <title>Title</title>
-</head>
-<body>
+  {% load static %}
+<nav class=" bg-black shadow-md w-full fixed top-0 left-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16 items-center">
 
-</body>
-</html>
+                <!-- Lado Esquerdo: Logo -->
+                <div class="flex-shrink-0 flex items-center cursor-pointer">
+                      <!-- Adicionado h-8 e w-auto para controlar o tamanho -->
+                      <img src="{% static 'images/netflixlogo.png' %}" alt="Netflix" class="h-8 w-auto object-contain">
+                </div>
+
+                <!-- Centro/Direita: Itens Desktop (Oculto em Mobile) -->
+                <div class="hidden md:flex items-center space-x-4 flex-1 justify-end">
+
+                    <!-- Barra de Busca (Estilo Novo: Retangular/Clean) -->
+                    <div class="relative mx-4 w-64 group">
+                        <input type="text"
+                               placeholder="Buscar títulos..."
+                               class="w-full py-2 pl-10 pr-4 text-sm text-gray-800 bg-gray-50 border border-gray-300 rounded-full focus:outline-none focus:bg-white focus:ring-2 focus:ring-red-100 focus:border-red-500 transition-all placeholder-gray-400">
+                    </div>
+
+                    <!-- Ações (Estilo Novo: Outline e Flat) -->
+                    <div class="flex items-center gap-3">
+                        <!-- Botão Login: Outline cinza -->
+                        <button class="text-gray-700 font-medium px-3 py-2 rounded text-sm border border-gray-200 hover:border-gray-400 hover:bg-gray-50 transition-all">
+                            Login
+                        </button>
+
+                        <!-- Botão Ação: Sólido, menos arredondado -->
+                        <button class="bg-red-600 hover:bg-red-700 text-white font-medium py-2 px-4 rounded text-sm shadow-sm transition-colors flex items-center gap-2">
+                            Configurações
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Botão Menu Mobile (Visível apenas em Mobile) -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="text-gray-600 hover:text-gray-900 focus:outline-none p-2">
+                        <i data-lucide="menu" class="w-6 h-6"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Menu Mobile (Dropdown) -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-gray-100">
+            <div class="px-4 pt-4 pb-4 space-y-3">
+                <!-- Busca Mobile -->
+                <div class="relative mb-4">
+                    <span class="absolute inset-y-0 left-0 flex items-center pl-3 text-gray-400">
+                        <i data-lucide="search" class="w-4 h-4"></i>
+                    </span>
+                    <input type="text" placeholder="Buscar..." class="w-full py-2 pl-10 pr-4 text-sm bg-gray-50 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500">
+                </div>
+
+                <a href="#" class="block px-3 py-2 rounded-lg text-base font-medium text-gray-700 hover:bg-gray-50 border border-gray-100 text-center">Login</a>
+                <a href="#" class="block px-3 py-2 rounded-lg text-base font-medium text-white bg-red-600 hover:bg-red-700 text-center">Configurações</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Script simples para o Menu Mobile -->
+    <script>
+        // Inicializa os ícones
+        lucide.createIcons();
+
+        // Lógica do Menu Mobile
+        const btn = document.getElementById('mobile-menu-btn');
+        const menu = document.getElementById('mobile-menu');
+
+        btn.addEventListener('click', () => {
+            menu.classList.toggle('hidden');
+        });
+    </script>
