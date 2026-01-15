@@ -7,120 +7,262 @@ Início - Netflix
 
 {% block content %}
 
-<!-- Container Principal -->
-<div class="bg-[#141414] min-h-screen text-white font-sans overflow-x-hidden selection:bg-red-600 selection:text-white pb-20">
+<!-- Importação da biblioteca de ícones -->
+<script src="https://unpkg.com/lucide@latest"></script>
 
-    <!-- 1. SECTION HERO (Banner Principal) -->
-    <!-- Removido o header fixo, agora o fluxo segue normal a partir do navbar do base.html -->
-    <section class="relative h-[65vh] md:h-[80vh] w-full bg-cover bg-center"
+<!-- Container Principal: Fundo #141414 (O clássico Dark da Netflix) -->
+<div class="bg-[#141414] min-h-screen text-white font-sans overflow-x-hidden selection:bg-[#e50914] selection:text-white pb-20">
+
+    <!-- 1. SECTION HERO (Banner Principal - Estilo Landing Page com Email) -->
+    <header class="relative h-[100vh] w-full bg-cover bg-center bg-no-repeat"
              style="background-image: url('https://images.unsplash.com/photo-1626814026160-2237a95fc5a0?q=80&w=2070&auto=format&fit=crop');">
 
-        <!-- Overlay (Degradê preto para o texto ficar legível) -->
-        <div class="absolute inset-0 bg-gradient-to-r from-black/80 via-black/40 to-transparent"></div>
-        <div class="absolute inset-0 bg-gradient-to-t from-[#141414] via-transparent to-transparent"></div>
+        <!-- Overlay Escuro -->
+        <div class="absolute inset-0 bg-black/60 bg-gradient-to-t from-[#141414] via-black/40 to-black/60"></div>
 
-        <!-- Conteúdo do Hero -->
-        <div class="absolute top-[25%] md:top-[30%] left-4 md:left-12 max-w-xl space-y-6 z-10">
-            <!-- Título do Filme -->
-            <h1 class="text-5xl md:text-7xl font-black drop-shadow-lg tracking-tight leading-tight">
-                STRANGER <br> THINGS
+        <!-- Conteúdo do Hero Centralizado -->
+        <div class="absolute inset-0 flex flex-col items-center justify-center text-center px-4 z-10 space-y-6">
+
+            <h1 class="text-4xl md:text-6xl font-black max-w-4xl drop-shadow-lg">
+                Filmes, séries e muito mais sem limites
             </h1>
-
-            <!-- Descrição/Sinopse -->
-            <p class="text-base md:text-lg font-medium text-gray-200 drop-shadow-md line-clamp-3 md:line-clamp-none max-w-lg">
-                Quando um garoto desaparece, a cidade toda participa nas buscas. Mas o que encontram são segredos, forças sobrenaturais e uma menina.
+            <p class="text-xl md:text-2xl font-medium drop-shadow-md">
+                Assista onde quiser. Cancele quando quiser.
+            </p>
+            <p class="text-lg md:text-xl font-normal pt-2 pb-4 drop-shadow-md">
+                Quer assistir? Informe o seu email para criar ou reiniciar a sua assinatura.
             </p>
 
-            <!-- Botões -->
-            <div class="flex items-center gap-4 pt-4">
-                <button class="flex items-center gap-2 bg-white text-black px-6 md:px-8 py-2 md:py-3 rounded hover:bg-opacity-80 transition font-bold text-base md:text-lg border-0">
-                    <i data-lucide="play" class="w-6 h-6 fill-current"></i>
-                    Assistir
+            <!-- Formulário -->
+            <form action="/login" method="GET" class="flex flex-col md:flex-row items-center gap-3 w-full max-w-3xl mx-auto">
+                <div class="relative w-full md:flex-1">
+                    <input type="email"
+                           placeholder="Endereço de email"
+                           required
+                           class="w-full h-12 md:h-14 px-4 bg-black/60 border border-gray-500 rounded text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-white focus:bg-black/80 transition" />
+                </div>
+                <button type="submit" class="w-full md:w-auto h-12 md:h-14 px-8 bg-[#e50914] hover:bg-[#c11119] text-white text-xl md:text-2xl font-bold rounded flex items-center justify-center gap-2 transition duration-200">
+                    Vamos lá
+                    <i data-lucide="chevron-right" class="w-6 h-6 md:w-8 md:h-8"></i>
                 </button>
-                <button class="flex items-center gap-2 bg-gray-500/70 text-white px-6 md:px-8 py-2 md:py-3 rounded hover:bg-gray-500/50 transition font-bold text-base md:text-lg backdrop-blur-sm border-0">
-                    <i data-lucide="info" class="w-6 h-6"></i>
-                    Mais Informações
-                </button>
+            </form>
+        </div>
+    </header>
+
+    <!-- 2. NOVAS SEÇÕES DE CONTEÚDO -->
+    <div class="relative z-20 px-4 md:px-12 -mt-16 space-y-24 pb-10 mt-10" >
+
+        <!-- SEÇÃO 1: TOP 5 FILMES MAIS VISTOS -->
+        <div class="space-y-6">
+            <h2 class="text-2xl md:text-3xl font-bold text-white drop-shadow-md pl-4 border-l-4 border-[#e50914]">
+                Top 5 filmes mais vistos hoje no Brasil
+            </h2>
+
+  <!-- Container Scroll Horizontal -->
+            <div class="flex overflow-x-auto gap-6 pb-8 scrollbar-hide items-center">
+
+                <!-- Filme 1 -->
+                <div class="flex-none relative group mt-5 cursor-pointer transition-transform duration-300 hover:scale-105 flex items-center">
+                    <!-- Número 1 -->
+                    <svg width="80" height="100" viewBox="0 0 50 100" class="fill-black stroke-white stroke-[2px] -mr-4 z-0 drop-shadow-lg scale-110">
+                        <text x="0" y="85" font-family="Arial, sans-serif" font-weight="900" font-size="100">1</text>
+                    </svg>
+                    <!-- Coluna Pôster + Legenda -->
+                    <div class="flex flex-col gap-2">
+                        <div class="w-[140px] md:w-[160px] aspect-[2/3] rounded-md overflow-hidden bg-[#2f2f2f] shadow-2xl z-10 relative border border-gray-800">
+                            <img src="{% static 'images/poster-batman.png' %}" alt="Filme 1" class="w-full h-full object-cover">
+                        </div>
+                        <span class="text-center text-sm font-medium text-gray-300 group-hover:text-white transition-colors">Batman Cavaleiro <br>das Trevas</span>
+                    </div>
+                </div>
+
+                <!-- Filme 2 -->
+                <div class="flex-none relative group mt-5 cursor-pointer transition-transform duration-300 hover:scale-105 flex items-center">
+                    <!-- Número 2 -->
+                    <svg width="80" height="100" viewBox="0 0 50 100" class="fill-black stroke-white stroke-[2px] -mr-4 z-0 drop-shadow-lg scale-110">
+                        <text x="0" y="85" font-family="Arial, sans-serif" font-weight="900" font-size="100">2</text>
+                    </svg>
+                    <!-- Coluna Pôster + Legenda -->
+                    <div class="flex flex-col gap-2">
+                        <div class="w-[140px] md:w-[160px] aspect-[2/3] rounded-md overflow-hidden bg-[#2f2f2f] shadow-2xl z-10 relative border border-gray-800">
+                            <img src="{% static 'images/poster-superman.jpg' %}" alt="Filme 2" class="w-full h-full object-cover">
+                        </div>
+                        <span class="text-center text-sm font-medium text-gray-300 group-hover:text-white transition-colors">Superman</span>
+                    </div>
+                </div>
+
+                <!-- Filme 3 -->
+                <div class="flex-none relative group mt-5 cursor-pointer transition-transform duration-300 hover:scale-105 flex items-center">
+                    <!-- Número 3 -->
+                    <svg width="80" height="100" viewBox="0 0 50 100" class="fill-black stroke-white stroke-[2px] -mr-4 z-0 drop-shadow-lg scale-110">
+                        <text x="0" y="85" font-family="Arial, sans-serif" font-weight="900" font-size="100">3</text>
+                    </svg>
+                    <!-- Coluna Pôster + Legenda -->
+                    <div class="flex flex-col gap-2">
+                        <div class="w-[140px] md:w-[160px] aspect-[2/3] rounded-md overflow-hidden bg-[#2f2f2f] shadow-2xl z-10 relative border border-gray-800">
+                            <img src="{% static 'images/poster-baby.jpg' %}" alt="Filme 3" class="w-full h-full object-cover">
+                        </div>
+                        <span class="text-center text-sm font-medium text-gray-300 group-hover:text-white transition-colors">Baby Driver</span>
+                    </div>
+                </div>
+
+                <!-- Filme 4 -->
+                <div class="flex-none relative group mt-5 cursor-pointer transition-transform duration-300 hover:scale-105 flex items-center">
+                    <!-- Número 4 -->
+                    <svg width="80" height="100" viewBox="0 0 50 100" class="fill-black stroke-white stroke-[2px] -mr-4 z-0 drop-shadow-lg scale-110">
+                        <text x="0" y="85" font-family="Arial, sans-serif" font-weight="900" font-size="100">4</text>
+                    </svg>
+                    <!-- Coluna Pôster + Legenda -->
+                    <div class="flex flex-col gap-2">
+                        <div class="w-[140px] md:w-[160px] aspect-[2/3] rounded-md overflow-hidden bg-[#2f2f2f] shadow-2xl z-10 relative border border-gray-800">
+                            <img src="{% static 'images/poster-pixels.jpg' %}" alt="Filme 4" class="w-full h-full object-cover">
+                        </div>
+                        <span class="text-center text-sm font-medium text-gray-300 group-hover:text-white transition-colors">Pixels</span>
+                    </div>
+                </div>
+
+                <!-- Filme 5 -->
+                <div class="flex-none relative group mt-5 cursor-pointer transition-transform duration-300 hover:scale-105 flex items-center">
+                    <!-- Número 5 -->
+                    <svg width="80" height="100" viewBox="0 0 50 100" class="fill-black stroke-white stroke-[2px] -mr-4 z-0 drop-shadow-lg scale-110">
+                        <text x="0" y="85" font-family="Arial, sans-serif" font-weight="900" font-size="100">5</text>
+                    </svg>
+                    <!-- Coluna Pôster + Legenda -->
+                    <div class="flex flex-col gap-2">
+                        <div class="w-[140px] md:w-[160px] aspect-[2/3] rounded-md overflow-hidden bg-[#2f2f2f] shadow-2xl z-10 relative border border-gray-800">
+                            <img src="{% static 'images/poster-django.jpg' %}" alt="Filme 5" class="w-full h-full object-cover">
+                        </div>
+                        <span class="text-center text-sm font-medium text-gray-300 group-hover:text-white transition-colors">Django Livre</span>
+                    </div>
+                </div>
+
             </div>
         </div>
-    </section>
 
-    <!-- 2. SECTION CONTENT (Listas/Carrossel) -->
-    <!-- Removida margem negativa (-mt) que causava bug visual. Adicionado espaçamento padrão (py-8) -->
-    <div class="relative z-20 px-4 md:px-12 py-8 space-y-16">
-
-        <!-- Linha 1 -->
-        <div class="space-y-4">
-            <h2 class="text-xl md:text-2xl font-bold text-gray-100 hover:text-white cursor-pointer transition mb-4">
-                Populares na Netflix
+        <!-- SEÇÃO 2: MOTIVOS PARA ASSINAR (4 Cards) -->
+        <div class="space-y-2">
+            <h2 class="text-2xl md:text-3xl font-bold text-white">
+                Motivos para assinar
             </h2>
-            <!-- Container Scroll Horizontal -->
-            <div class="flex overflow-x-auto gap-4 pb-4 scrollbar-hide">
-                {% for i in "1234567" %}
-                <div class="flex-none w-[160px] md:w-[220px] aspect-[2/3] relative rounded-md overflow-hidden cursor-pointer hover:scale-105 transition-transform duration-300 group bg-gray-800">
-                    <!-- Placeholder de imagem -->
-                    <img src="https://placehold.co/400x600/222/white?text=Filme+{{ forloop.counter }}"
-                         alt="Capa Filme"
-                         class="w-full h-full object-cover">
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mt-5">
+                <!-- Card 1 -->
+                <div class="bg-gradient-to-br from-[#1e1e1e] to-[#2b2b2b] rounded-xl p-6 h-64 flex flex-col justify-between hover:bg-[#333] transition duration-300 hover:scale-105 border border-gray-800 shadow-lg group cursor-pointer">
+                    <div>
+                        <h3 class="text-xl font-bold mb-2">Aproveite na TV</h3>
+                        <p class="text-gray-400 text-sm">Assista em Smart TVs, PlayStation, Xbox, Chromecast, Apple TV, aparelhos de Blu-ray e outros dispositivos.</p>
+                    </div>
+                    <div class="flex justify-end">
+                         <i data-lucide="tv" class="w-12 h-12 text-[#e50914] group-hover:scale-110 transition-transform"></i>
+                    </div>
                 </div>
-                {% endfor %}
+
+                <!-- Card 2 -->
+                <div class="bg-gradient-to-br from-[#1e1e1e] to-[#2b2b2b] rounded-xl p-6 h-64 flex flex-col justify-between hover:bg-[#333] transition duration-300 hover:scale-105 border border-gray-800 shadow-lg group cursor-pointer">
+                    <div>
+                        <h3 class="text-xl font-bold mb-2">Baixe séries para assistir offline</h3>
+                        <p class="text-gray-400 text-sm">Salve os seus títulos favoritos e tenha sempre algo para assistir.</p>
+                    </div>
+                    <div class="flex justify-end">
+                        <i data-lucide="download" class="w-12 h-12 text-[#e50914] group-hover:scale-110 transition-transform"></i>
+                    </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="bg-gradient-to-br from-[#1e1e1e] to-[#2b2b2b] rounded-xl p-6 h-64 flex flex-col justify-between hover:bg-[#333] transition duration-300 hover:scale-105 border border-gray-800 shadow-lg group cursor-pointer">
+                    <div>
+                        <h3 class="text-xl font-bold mb-2">Assista onde quiser</h3>
+                        <p class="text-gray-400 text-sm">Assista a quantos filmes e séries quiser no celular, tablet, laptop e TV.</p>
+                    </div>
+                    <div class="flex justify-end">
+                        <i data-lucide="smartphone" class="w-12 h-12 text-[#e50914] group-hover:scale-110 transition-transform"></i>
+                    </div>
+                </div>
+
+                <!-- Card 4 -->
+                <div class="bg-gradient-to-br from-[#1e1e1e] to-[#2b2b2b] rounded-xl p-6 h-64 flex flex-col justify-between hover:bg-[#333] transition duration-300 hover:scale-105 border border-gray-800 shadow-lg group cursor-pointer">
+                    <div>
+                        <h3 class="text-xl font-bold mb-2">Crie perfis para crianças</h3>
+                        <p class="text-gray-400 text-sm">Deixe as crianças se aventurarem com seus personagens favoritos em um espaço feito só para elas.</p>
+                    </div>
+                    <div class="flex justify-end">
+                        <i data-lucide="smile" class="w-12 h-12 text-[#e50914] group-hover:scale-110 transition-transform"></i>
+                    </div>
+                </div>
             </div>
         </div>
 
-        <!-- Linha 2 -->
-        <div class="space-y-4">
-            <h2 class="text-xl md:text-2xl font-bold text-gray-100 hover:text-white cursor-pointer transition mb-4">
-                Minha Lista
+        <!-- SEÇÃO 3: PERGUNTAS FREQUENTES (FAQ Accordion) -->
+        <div class="space-y-6 max-w-4xl mx-auto pt-8">
+            <h2 class="text-2xl md:text-3xl font-bold text-white text-center mb-8">
+                Perguntas Frequentes
             </h2>
-            <div class="flex overflow-x-auto gap-4 pb-4 scrollbar-hide">
-                {% for i in "1234567" %}
-                <div class="flex-none w-[160px] md:w-[220px] aspect-[2/3] relative rounded-md overflow-hidden cursor-pointer hover:scale-105 transition-transform duration-300 group bg-gray-800">
-                    <img src="https://placehold.co/400x600/800000/white?text=Serie+{{ forloop.counter }}"
-                         class="w-full h-full object-cover">
-                </div>
-                {% endfor %}
+
+            <div class="space-y-2  mt-5">
+                <!-- Pergunta 1 -->
+                <details class="group bg-[#2d2d2d] hover:bg-[#414141] transition-colors duration-200">
+                    <summary class="flex justify-between items-center p-6 cursor-pointer list-none">
+                        <span class="text-lg md:text-2xl font-medium">O que é a Netflix?</span>
+                        <i data-lucide="plus" class="w-8 h-8 transition-transform duration-300 group-open:rotate-45"></i>
+                    </summary>
+                    <div class="px-6 pb-6 text-lg md:text-xl border-t border-black/30 mt-1 pt-6 text-gray-100">
+                        A Netflix é um serviço de streaming que oferece uma ampla variedade de séries, filmes e documentários premiados em milhares de aparelhos conectados à internet.
+                    </div>
+                </details>
+
+                <!-- Pergunta 2 -->
+                <details class="group bg-[#2d2d2d] hover:bg-[#414141] transition-colors duration-200">
+                    <summary class="flex justify-between items-center p-6 cursor-pointer list-none">
+                        <span class="text-lg md:text-2xl font-medium">Quanto custa a Netflix?</span>
+                        <i data-lucide="plus" class="w-8 h-8 transition-transform duration-300 group-open:rotate-45"></i>
+                    </summary>
+                    <div class="px-6 pb-6 text-lg md:text-xl border-t border-black/30 mt-1 pt-6 text-gray-100">
+                        Assista à Netflix no seu celular, tablet, Smart TV, notebook ou aparelho de streaming por uma taxa mensal única. Os planos variam de R$18,90 a R$55,90 por mês. Sem contrato nem taxas extras.
+                    </div>
+                </details>
+
+                <!-- Pergunta 3 -->
+                <details class="group bg-[#2d2d2d] hover:bg-[#414141] transition-colors duration-200">
+                    <summary class="flex justify-between items-center p-6 cursor-pointer list-none">
+                        <span class="text-lg md:text-2xl font-medium">Onde posso assistir?</span>
+                        <i data-lucide="plus" class="w-8 h-8 transition-transform duration-300 group-open:rotate-45"></i>
+                    </summary>
+                    <div class="px-6 pb-6 text-lg md:text-xl border-t border-black/30 mt-1 pt-6 text-gray-100">
+                        Assista onde quiser, quando quiser. Faça login com sua conta Netflix em netflix.com para começar a assistir no computador ou em qualquer aparelho conectado à internet.
+                    </div>
+                </details>
+
+                <!-- Pergunta 4 -->
+                <details class="group bg-[#2d2d2d] hover:bg-[#414141] transition-colors duration-200">
+                    <summary class="flex justify-between items-center p-6 cursor-pointer list-none">
+                        <span class="text-lg md:text-2xl font-medium">Como faço para cancelar?</span>
+                        <i data-lucide="plus" class="w-8 h-8 transition-transform duration-300 group-open:rotate-45"></i>
+                    </summary>
+                    <div class="px-6 pb-6 text-lg md:text-xl border-t border-black/30 mt-1 pt-6 text-gray-100">
+                        A Netflix é flexível. Não há contratos nem compromissos. Você pode cancelar a sua conta na internet com apenas dois cliques. Não há taxa de cancelamento – você pode começar ou encerrar a sua assinatura a qualquer momento.
+                    </div>
+                </details>
             </div>
         </div>
 
     </div>
 
-    <!-- 3. FOOTER -->
-    <footer class="max-w-5xl mx-auto px-4 md:px-12 pt-10 pb-20 text-gray-400 text-sm border-t border-gray-800 mt-10">
-
-        <!-- Ícones Sociais -->
-        <div class="flex gap-6 mb-8 text-white">
-            <i data-lucide="facebook" class="w-6 h-6 cursor-pointer hover:text-gray-300"></i>
-            <i data-lucide="instagram" class="w-6 h-6 cursor-pointer hover:text-gray-300"></i>
-            <i data-lucide="twitter" class="w-6 h-6 cursor-pointer hover:text-gray-300"></i>
-            <i data-lucide="youtube" class="w-6 h-6 cursor-pointer hover:text-gray-300"></i>
-        </div>
+    <!-- 3. FOOTER (Cinza, Simples) -->
+    <footer class="max-w-4xl mx-auto px-4 md:px-12pb-10 text-gray-500 text-[13px] border-t-8 border-[#232323] mt-20 ">
 
         <!-- Links Grid -->
-        <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
-            <a href="#" class="hover:underline">Audiodescrição</a>
-            <a href="#" class="hover:underline">Central de Ajuda</a>
-            <a href="#" class="hover:underline">Cartão pré-pago</a>
-            <a href="#" class="hover:underline">Imprensa</a>
-            <a href="#" class="hover:underline">Relações com investidores</a>
-            <a href="#" class="hover:underline">Carreiras</a>
-            <a href="#" class="hover:underline">Termos de uso</a>
-            <a href="#" class="hover:underline">Privacidade</a>
-            <a href="#" class="hover:underline">Avisos legais</a>
-            <a href="#" class="hover:underline">Preferências de cookies</a>
-            <a href="#" class="hover:underline">Informações corporativas</a>
-            <a href="#" class="hover:underline">Entre em contato</a>
-        </div>
+        <p class="mb-6 pt-10">Dúvidas? Ligue <a href="#" class="hover:underline">0800 415 1412</a></p>
 
-        <button class="border border-gray-400 px-4 py-1 hover:text-white mb-6 bg-transparent text-gray-400">
-            Código do serviço
+
+        <button class="border border-gray-500 px-2 py-1 hover:text-white mb-4 text-[13px] rounded">
+            Português
         </button>
-
-        <p class="text-xs">© 1997-2024 Netflix Clone, Inc.</p>
+        <p class="text-[11px] pb-10">Made In Django Rest FrameWork - 2026</p>
     </footer>
 
 </div>
 
-<!-- CSS Extra para esconder a barra de rolagem mas manter o scroll -->
+<!-- CSS para scrollbar oculta -->
 <style>
     .scrollbar-hide::-webkit-scrollbar {
         display: none;
@@ -129,10 +271,17 @@ Início - Netflix
         -ms-overflow-style: none;
         scrollbar-width: none;
     }
+    /* Suaviza a abertura do details */
+    details > summary {
+        list-style: none;
+    }
+    details > summary::-webkit-details-marker {
+        display: none;
+    }
 </style>
 
 <script>
-    // Inicializa ícones
+    // Inicializar ícones Lucide
     lucide.createIcons();
 </script>
 
