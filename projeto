@@ -14,7 +14,7 @@
         - qnt de views
         - data de criacao
         - episodios(
-                - videos
+                - videos(link do video)
                 - titulo
 
         )
