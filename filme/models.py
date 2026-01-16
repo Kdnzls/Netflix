@@ -3,9 +3,9 @@ from django.utils import timezone
 
 # Create your models here.
 LISTA_CATEGORIAS = (
-    ('ANALISE', 'Análise'),
-    ('PROGRAMACAO', 'Programação'),
-    ('APRESENTACAO', 'Apresentação'),
+    ('ACAO', 'Ação'),
+    ('AVENTURA', 'Aventura'),
+    ('FICCAO_CIENTIFICA', 'Ficção Científica'),
     ('OUTROS', 'Outros')
 )
 
@@ -13,7 +13,7 @@ LISTA_CATEGORIAS = (
 class Filme(models.Model):
     titulo = models.CharField(max_length=100)
     thumbnail = models.ImageField(upload_to='thumbnails_filmes')
-    descricao = models.TextField(max_length=500)
+    descricao = models.TextField(max_length=10000)
     categoria = models.CharField(max_length=15, choices=LISTA_CATEGORIAS, default='PROGRAMACAO')
     views = models.IntegerField(default=0)
     dt_criacao = models.DateTimeField(default=timezone.now)

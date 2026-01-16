@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+
+{% block titulo %}
+HomeFilmes - Netflix
+{% endblock %}
+
+
+
+{% block content %}
+<div class="container mt-30">
+    <h1>Lista de Filmes</h1>
+    {% for filme in object_list %}
+    <br>
+    <a href="{% url 'filme:detalhesfilme' filme.id %}">
+       <p>{{filme}}</p>
+    </a>
+    <img src="{{ filme.thumbnail.url }}" alt="">
+       <p>{{filme.descricao}}</p>
+    {% endfor %}
+</div>
+{% endblock %}

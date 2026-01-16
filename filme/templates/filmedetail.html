@@ -1,0 +1,114 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block titulo %}
+{{ object.titulo }} - Netflix
+{% endblock %}
+
+{% block content %}
+
+<!-- Importação da biblioteca de ícones -->
+<script src="https://unpkg.com/lucide@latest"></script>
+<!-- Container Principal -->
+<div class="bg-[#141414] min-h-screen text-white font-sans selection:bg-[#e50914] selection:text-white pb-20 mt-10">
+
+    <!-- 1. SECTION HERO (Detalhes do Filme) -->
+    <div class="relative w-full h-[100vh] md:h-[90vh]">
+
+        <!-- Imagem de Fundo (Thumbnail do Model) -->
+        <div class="absolute inset-0 w-full h-full">
+            <img src="{{ object.thumbnail.url }}"
+                 alt="{{ object.titulo }}"
+                 class="w-full h-full object-cover object-center" />
+        </div>
+
+        <!-- Gradientes (Vignette) para legibilidade -->
+        <div class="absolute inset-0 bg-gradient-to-r from-[#141414] via-[#141414]/60 to-transparent"></div>
+        <div class="absolute inset-0 bg-gradient-to-t from-[#141414] via-[#141414]/20 to-transparent"></div>
+        <div class="absolute inset-0 bg-gradient-to-b from-black/70 via-transparent to-transparent h-32"></div>
+
+        <!-- Conteúdo Sobreposto -->
+        <div class="absolute top-0 left-0 w-full h-full flex flex-col justify-center px-4 md:px-12 z-10 mt-16 md:mt-0">
+            <div class="max-w-2xl space-y-6 animate-fade-in-up">
+
+                <!-- Título -->
+                <h1 class="text-5xl md:text-7xl font-black drop-shadow-2xl leading-tight uppercase tracking-tight">
+                    {{ object.titulo }}
+                </h1>
+
+                <!-- Metadados Baseados no Model -->
+                <div class="flex items-center gap-4 text-sm md:text-base font-medium text-gray-300">
+                    <!-- Views -->
+                    <span class="text-[#46d369] font-bold">{{ object.views }} visualizações</span>
+
+                    <!-- Data de Criação (Ano) -->
+                    <span>{{ object.dt_criacao|date:"Y" }}</span>
+
+                    <!-- Categoria (Display legível) -->
+                    <span class="border border-gray-400 px-2 py-0.5 text-xs rounded text-gray-200 uppercase tracking-wide">
+                        {{ object.get_categoria_display }}
+                    </span>
+
+                    <!-- Placeholder UI (Qualidade) -->
+                    <span class="border border-gray-500/50 px-1.5 py-0.5 text-[10px] rounded border-white/40 text-gray-200">HD</span>
+                </div>
+
+                <!-- Descrição / Sinopse -->
+                <p class="text-base md:text-lg text-white/90 text-justify font-normal drop-shadow-md leading-relaxed line-clamp-4 md:line-clamp-none">
+                    {{ object.descricao }}
+                </p>
+
+                <!-- Informações Adicionais -->
+                <div class="text-sm text-gray-400 space-y-1">
+                    <p>
+                        <span class="text-gray-500">Categoria:</span>
+                        <span class="text-gray-300 font-medium">{{ object.get_categoria_display }}</span>
+                    </p>
+                    <p>
+                        <span class="text-gray-500">Adicionado em:</span>
+                        <span class="text-gray-300">{{ object.dt_criacao|date:"d/m/Y" }}</span>
+                    </p>
+                </div>
+
+                <!-- Botões de Ação -->
+                <div class="flex items-center gap-4 pt-4">
+                    <a href="#" class="flex items-center gap-2 bg-white text-black px-8 py-3 rounded hover:bg-white/90 transition-colors font-bold text-lg">
+                        <i data-lucide="play" class="w-6 h-6 fill-black"></i>
+                        Assistir
+                    </a>
+
+                    <button class="flex items-center gap-2 bg-gray-500/40 text-white px-8 py-3 rounded hover:bg-gray-500/30 transition-colors font-bold text-lg backdrop-blur-sm border border-white/20">
+                        <i data-lucide="plus" class="w-6 h-6"></i>
+                        Minha Lista
+                    </button>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<script>
+    // Inicializar ícones
+    lucide.createIcons();
+</script>
+
+<!-- Animação simples de entrada -->
+<style>
+    @keyframes fadeInUp {
+        from {
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+    .animate-fade-in-up {
+        animation: fadeInUp 0.8s ease-out forwards;
+    }
+</style>
+
+{% endblock %}
